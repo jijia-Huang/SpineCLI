@@ -1,0 +1,9 @@
+{
+  "skeleton": { "hash": "minimal", "spine": "3.8.99" },
+  "bones": [
+    { "name": "root" }
+  ],
+  "slots": [
+    { "name": "slot1", "bone": "root" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "spine-ts-cli",
+  "version": "0.1.0",
+  "description": "CLI for inspecting and validating Spine skeleton, atlas, and related assets (spine-ts)",
+  "bin": {
+    "spine-ts": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/prepare-spine-runtime.mjs",
+    "prepare": "npm run build",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test \"dist-test/**/*.test.js\""
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "license": "SEE LICENSE IN spine-ts/LICENSE",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
