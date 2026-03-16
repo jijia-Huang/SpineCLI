@@ -62,6 +62,11 @@ export function runList(opts: ListOptions): void {
 
   let names = getNames(result.data as SkeletonDataLike, opts.type);
 
+  // 專案規格：list bones 僅輸出名稱以 hp_ 開頭者（大小寫不敏感）
+  if (opts.type === "bones") {
+    names = names.filter((n) => n.toLowerCase().startsWith("hp_"));
+  }
+
   if (opts.prefix !== undefined && opts.prefix !== "") {
     const p = opts.prefix.toLowerCase();
     names = names.filter((n) => n.toLowerCase().startsWith(p));

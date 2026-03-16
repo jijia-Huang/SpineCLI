@@ -28,14 +28,14 @@ Usage:
 
 Commands:
   inspect   Summary of skeleton or atlas (version, bounds, counts).
-  list      List names (animations, skins, bones, slots, events). Use --prefix to filter (e.g. HP_ for bones).
+  list      List names (animations, skins, bones, slots, events). Bones: only names with hp_ prefix are listed.
   validate  Parse and report success/failure and version warnings.
   atlas     Atlas-specific commands (e.g. atlas inspect).
 
 Options:
   --json    Output stable JSON instead of human-readable text.
   --atlas   Path to .atlas file for skeleton-aware validation/inspect.
-  --prefix  (list only) Only list names starting with this string (e.g. --prefix HP_ for bones).
+  --prefix  (list only) Further filter names by prefix; bones are already restricted to hp_.
 
 Supported formats: .json, .skel, .atlas.
 Exit codes: 0 success, 1 parse/runtime error, 2 invalid args.

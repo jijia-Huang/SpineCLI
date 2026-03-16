@@ -38,6 +38,9 @@ export function format(
     lines.push(`version: ${dto.version ?? "(none)"}`);
     lines.push(`hash: ${dto.hash ?? "(none)"}`);
     lines.push(`bones: ${dto.boneCount}`);
+    for (const n of dto.boneNames) {
+      lines.push(`  - ${n}`);
+    }
     lines.push(`slots: ${dto.slotCount}`);
     lines.push(`skins: ${dto.skinNames.length}`);
     for (const n of dto.skinNames) {

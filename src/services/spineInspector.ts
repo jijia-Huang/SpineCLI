@@ -8,6 +8,8 @@ export interface SkeletonDataDto {
   version: string | null;
   hash: string | null;
   boneCount: number;
+  /** Bone 名稱僅含專案規格：以 hp_ 開頭者（大小寫不敏感） */
+  boneNames: string[];
   slotCount: number;
   skinNames: string[];
   animationNames: string[];
@@ -57,10 +59,15 @@ export function skeletonDataToDto(data: SkeletonDataLike): SkeletonDataDto {
   const events = data.events ?? [];
   const animations = data.animations ?? [];
 
+  const boneNames = bones
+    .map((b) => b.name ?? "")
+    .filter((n) => n.toLowerCase().startsWith("hp_"));
+
   return {
     version: data.version ?? null,
     hash: data.hash ?? null,
     boneCount: bones.length,
+    boneNames,
     slotCount: slots.length,
     skinNames: skins.map((s) => s.name ?? ""),
     animationNames: animations.map((a) => a.name ?? ""),
